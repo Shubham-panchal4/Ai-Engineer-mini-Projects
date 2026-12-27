@@ -67,8 +67,14 @@ def main():
             print('Good luck')
             break
 
-        retrieve_chunk = vectorstore.similarity_search_with_score(user_input, k=3)
+        retrieved_chunks = vectorstore.similarity_search_with_score(user_input, k=3)
 
+        for i, chunk in enumerate(retrieved_chunks):
+            print(f' ---- chunk {i} ---- \n')
+            print(f'Score: {chunk[1] : .3f}')
+            print(f'Metadata: source: {chunk[0].metadata['source']}')
+            print(f'page: {chunk[0].metadata['page' ]}')
+            print(f'{chunk[0].page_content[:200]}\n')
 
 if __name__ == "__main__":
     main()
